@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: glad-galileo-f0180ea1d5-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: glad-galileo-f0180ea1d5
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

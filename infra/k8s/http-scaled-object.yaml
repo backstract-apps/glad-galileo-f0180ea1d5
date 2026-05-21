@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: glad-galileo-f0180ea1d5-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-b73309-coll-434c2e62972841f8803055457d9fa1f2/ # e.g. /infallible-naveen-... glad-galileo-f0180ea1d5/
+  scaleTargetRef:
+    name: glad-galileo-f0180ea1d5-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: glad-galileo-f0180ea1d5-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
